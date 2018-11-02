@@ -9,6 +9,6 @@ In this wiki you will find all useful information to get started with the projec
 
 ## Table of contents
 
-- [**Getting Started**](./Getting-Started.md)
-- [**Framework Overview**](./Framework-Overview.md)
+- [**Getting Started**](./Getting-Started)
+- [**Framework Overview**](./Framework-Overview)
 
