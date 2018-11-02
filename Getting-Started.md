@@ -93,4 +93,4 @@ strategies:
           market_name: ETCBTC
 ```
 
-For more info see the [**Configuring the Framework**](./Configuring-the-Bot) section.
+For more info see the [**Configuring the Bot**](./Configuring-the-Bot) section.
