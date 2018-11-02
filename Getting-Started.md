@@ -21,7 +21,7 @@ func main() {
 }
 ```
 
-For strategy reference see the [**Creating Strategies**](./creating-strategies.md) section.
+For strategy reference see the [**Creating Strategies**](./Creating-Strategies) section.
 
 ## Simulation Mode
 
@@ -93,4 +93,4 @@ strategies:
           market_name: ETCBTC
 ```
 
-For more info see the [**Configuring the Framework**](./configuring-the-bot.md) section.
+For more info see the [**Configuring the Framework**](./Configuring-the-Bot) section.
