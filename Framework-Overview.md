@@ -12,7 +12,7 @@ Please refer to [**implementation folder**](https://github.com/saniales/golang-c
 
 ### `exchanges` package
 
-This package contains all the exchange wrappers: they allow to interact with the exchanges with a common interface, represented by the [`ExchangeWrapper`](https://github.com/saniales/golang-crypto-trading-bot/blob/master/exchanges/exchange_wrapper.go) implementation.
+This package contains all the exchange wrappers: they allow to interact with the exchanges with a common interface, represented by the [`ExchangeWrapper`](https://github.com/saniales/golang-crypto-trading-bot/blob/master/exchanges/generic_exchange_wrapper.go) implementation.
 
 ### `strategies` package
 
