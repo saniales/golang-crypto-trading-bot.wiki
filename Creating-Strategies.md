@@ -25,4 +25,54 @@ You can use it as follows:
 - in `OnUpdate` pass a function with your strategy logic.
 - in `OnError` handle all errors returned from the other functions.
 
-For reference, please see [`watchStrategy`](https://github.com/saniales/golang-crypto-trading-bot/blob/master/examples/watch.go).
+### The `Strategy` interface and implementations
+
+This objects sets when retrieve data using strategy models:
+
+``` go
+type Strategy interface {
+    // Name returns the name of the strategy, often from the StrategyModel which is binded to it.
+    Name() string                       
+    // Apply applies the strategy when called, using the specified wrapper.                      
+    Apply([]exchanges.ExchangeWrapper, []*environment.Market) 
+}
+```
+
+The most common implementation is the `IntervalStrategy` which is based on polling data (from REST or websocket cache) basing on intervals of time.
+
+``` go
+type IntervalStrategy struct {
+	Model    StrategyModel // see StrategyModel section.
+	Interval time.Duration // interval of time used to poll data.
+}
+```
+
+an example of this strategy is the `watchStrategy`:
+``` go
+// Watch5Min prints out the info of the market every 5 minutes.
+var Watch5Min = strategies.IntervalStrategy{
+	Model: strategies.StrategyModel{
+		Name: "Watch5Min",
+		Setup: func(wrappers []exchanges.ExchangeWrapper, markets []*environment.Market) error {
+			fmt.Println("Watch5Min starting")
+			return nil
+		},
+		OnUpdate: func(wrappers []exchanges.ExchangeWrapper, markets []*environment.Market) error {
+			_, err := wrappers[0].GetMarketSummary(markets[0]) // example call, just as an example
+			if err != nil {
+				return err
+			}
+			fmt.Println(markets) // prints info about markets
+			return nil
+		},
+		OnError: func(err error) {
+			fmt.Println(err)
+		},
+		TearDown: func(wrappers []exchanges.ExchangeWrapper, markets []*environment.Market) error {
+			fmt.Println("Watch5Min exited")
+			return nil
+		},
+	},
+	Interval: time.Minute * 5, // Polls every 5 minutes
+}
+```
