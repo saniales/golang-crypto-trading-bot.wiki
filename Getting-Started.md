@@ -13,11 +13,20 @@ go get github.com/saniales/golang-crypto-trading-bot
 If you need to, you can create a strategy and bind it to the bot:
 
 ``` go
-import bot "github.com/saniales/golang-crypto-trading-bot/cmd"
+import (
+    bot "github.com/saniales/golang-crypto-trading-bot/cmd"
+    "github.com/saniales/golang-crypto-trading-bot/strategies"
+)
 
 func main() {
+    myStrayegy := loadStrategy()
+
     bot.AddCustomStrategy(myStrategy)
     bot.Execute()
+}
+
+func loadStrategy() strategies.Strategy {
+    // create your strategy in some way
 }
 ```
 
@@ -27,7 +36,7 @@ For strategy reference see the [**Creating Strategies**](./Creating-Strategies) 
 
 If enabled, the bot will do paper trading, as it will execute fake orders in a sandbox environment.
 
-A Fake balance for each coin must be specified for each exchange if simulation mode is enabled.
+For each `<exchange, coin>` pair, a fake balance has to be specified if simulation mode is enabled.
 
 ## Supported Exchanges
 
