@@ -2,11 +2,11 @@
 
 ## Creating Strategies
 
-In this section you will see a brief overview of the `Strategy` and `StrategyModels` implementation, to enable you to to create your own strategies.
+In this section you will see a brief overview of the `Strategy` and `StrategyModels` implementation, to let you create your own strategies.
 
 ### The `StrategyModel` object
 
-This object allows to create custom models for different strategies. It is composed as follows:
+Use this object to create a custom model for different strategies.
 
 ``` go
 //StrategyModel represents a strategy model used by strategies.
