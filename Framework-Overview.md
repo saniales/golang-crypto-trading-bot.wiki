@@ -2,7 +2,7 @@
 
 ## Framework Overview
 
-The framework is divided in multiple packages, each one representing an importantasset of the framework.
+The framework is divided in multiple packages, each one represents an important set of the framework.
 
 ### `environment` package
 
