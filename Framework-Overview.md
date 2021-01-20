@@ -39,7 +39,3 @@ This package contains various strategy implementations which is possible to use 
 - `watchStrategy` -> Prints info about the markets every 5 seconds.
 - `slackIntegration` -> Sends notifications on slack based on events (market watch can be implemented).
 - `telegramIntegration` -> Similar to the Slack one, but for Telegram Bots.
-
-### `vendor` package 
-
-This package contains the vendored package of the package used in examples. You can remove them if you remove the examples package.
